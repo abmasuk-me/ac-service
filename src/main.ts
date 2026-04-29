@@ -2,9 +2,11 @@ import './styles/tailwind.css';
 import './styles/main.css';
 import { initI18n, applyTranslations, t } from './i18n';
 import { createLangToggle } from './components/lang-toggle';
+import { runPreloader } from './components/preloader';
 
 async function bootstrap(): Promise<void> {
   await initI18n();
+  void runPreloader();
 
   const app = document.getElementById('app');
   if (!app) return;

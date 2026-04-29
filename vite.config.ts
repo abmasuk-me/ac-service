@@ -10,7 +10,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           gsap: ['gsap'],
-          lottie: ['@lottiefiles/lottie-player'],
+          lottie: ['lottie-web'],
           i18n: ['i18next'],
         },
       },
