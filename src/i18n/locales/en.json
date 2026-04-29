@@ -1,0 +1,182 @@
+{
+  "meta": {
+    "title": "AB Cooling — 24/7 AC & Electrical Services in Muhayil, Asir",
+    "description": "AB Cooling and Appliance Services. 24/7 AC repair, installation, gas refill, and electrical services across Muhayil and Asir Province. Fast, honest, professional — every time."
+  },
+  "brand": {
+    "name": "AB Cooling and Appliance Services",
+    "short": "AB Cooling",
+    "slogan": "Comfort You Deserve, Service You Can Trust.",
+    "motto": "Reliable Service, Lasting Comfort.",
+    "promise": "Fast, Honest, Professional — Every Time."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "projects": "Our Work",
+    "whyUs": "Why Us",
+    "testimonials": "Reviews",
+    "contact": "Contact",
+    "callNow": "Call Now",
+    "language": "العربية"
+  },
+  "hero": {
+    "eyebrow": "24/7 HVAC & Electrical Services",
+    "subheadline": "Trusted local experts in Muhayil and across Asir Province. Fast response, honest pricing, professional work — every single time.",
+    "rotating": [
+      "Fast Repair",
+      "24/7 Emergency Service",
+      "Trusted in Asir",
+      "Expert Technicians"
+    ],
+    "ctaCall": "Call Now",
+    "ctaWhatsapp": "WhatsApp",
+    "contactStrip": {
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "email": "Email"
+    }
+  },
+  "about": {
+    "eyebrow": "About AB Cooling",
+    "title": "Five Years Cooling Asir, One Honest Promise.",
+    "p1": "AB Cooling and Appliance Services has been keeping families and businesses across Muhayil and Asir Province comfortable for the last five years. We started with one promise — show up fast, fix it right, charge fairly — and we've kept it through every season since.",
+    "p2": "Our 30+ certified technicians specialize in everything from emergency AC repair on the hottest summer night to careful new electrical installations and refrigerator service. No job is too small, and no call goes unanswered.",
+    "p3": "Whether you're a homeowner who just lost cooling, a tenant whose lights have stopped working, or a small business that can't afford downtime — we treat your call like our own.",
+    "stats": {
+      "years": { "value": "5+", "label": "Years of Service" },
+      "technicians": { "value": "30+", "label": "Certified Technicians" },
+      "response": { "value": "100%", "label": "Response Rate" },
+      "availability": { "value": "24/7", "label": "Always Available" }
+    }
+  },
+  "services": {
+    "eyebrow": "What We Do",
+    "title": "Complete HVAC & Electrical Services",
+    "subtitle": "From emergency cooling to careful electrical work, our certified team handles it all — under one trusted roof.",
+    "cta": "Request Service",
+    "items": {
+      "acRepair": {
+        "name": "AC Repair",
+        "description": "Cooling lost? We diagnose and fix split, window, and central units fast — most repairs done same day."
+      },
+      "acInstallation": {
+        "name": "AC Installation",
+        "description": "Clean, professional installation of new AC units. Right capacity, right placement, full warranty."
+      },
+      "gasRefill": {
+        "name": "AC Gas Refill",
+        "description": "Refrigerant top-up and leak detection. Restore cooling efficiency without overcharging your unit."
+      },
+      "refrigerator": {
+        "name": "Refrigerator Repair",
+        "description": "Compressor, gas, thermostat, and door seal repairs for all major refrigerator brands."
+      },
+      "wiring": {
+        "name": "Wiring & Rewiring",
+        "description": "Safe home and shop electrical wiring, rewiring, and conduit work — code-compliant, neat finish."
+      },
+      "fan": {
+        "name": "Fan Repair",
+        "description": "Ceiling, exhaust, and standing fan repair — motor, capacitor, blade balancing, and full replacements."
+      },
+      "light": {
+        "name": "Light Installation",
+        "description": "Indoor and outdoor lighting install, repair, and chandelier mounting — clean, bright, and safe."
+      },
+      "tv": {
+        "name": "TV Repair",
+        "description": "Wall mounting, panel and power board repair, and signal troubleshooting for LED, LCD, and smart TVs."
+      },
+      "emergency": {
+        "name": "24/7 Emergency Service",
+        "description": "AC out at midnight? Power failure? Call us anytime — our emergency team responds around the clock."
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "Our Work",
+    "title": "Real Jobs. Real Results.",
+    "subtitle": "A small selection of recent installations, repairs, and emergency calls across Asir."
+  },
+  "whyUs": {
+    "eyebrow": "Why AB Cooling",
+    "title": "Why Families and Businesses Trust Us",
+    "items": {
+      "response": { "title": "100% Response Rate", "description": "Every call answered. Every job confirmed. No ghosting, no excuses." },
+      "team": { "title": "30+ Certified Technicians", "description": "A real team across Asir Province — ready when you need help fast." },
+      "always": { "title": "24/7 Availability", "description": "Emergency or routine — we work nights, weekends, and holidays at the same fair rate." },
+      "experience": { "title": "5 Years in Muhayil", "description": "Local, trusted, and accountable — your neighbors know us." },
+      "pricing": { "title": "Transparent Pricing", "description": "Fixed quotes before work begins. No surprises on the invoice." },
+      "warranty": { "title": "Workmanship Warranty", "description": "We stand behind every job. If something fails on us, we make it right." }
+    }
+  },
+  "form": {
+    "eyebrow": "Book a Service",
+    "title": "Tell Us What You Need",
+    "subtitle": "Fastest response is by phone or WhatsApp. Or send the details below and we'll call you back.",
+    "fields": {
+      "name": "Your Name",
+      "phone": "Phone Number",
+      "area": "Your Area",
+      "service": "Service Needed",
+      "description": "Describe the issue (optional)"
+    },
+    "placeholders": {
+      "name": "e.g. Mohammed Al-Otaibi",
+      "phone": "+966 5X XXX XXXX",
+      "area": "e.g. Muhayil, Abha, Khamis Mushait",
+      "service": "Select a service",
+      "description": "What's happening? When did it start?"
+    },
+    "errors": {
+      "required": "This field is required",
+      "phone": "Enter a valid Saudi phone number"
+    },
+    "submit": "Request Service",
+    "submitting": "Sending...",
+    "success": {
+      "title": "Request Received!",
+      "message": "We'll call you back within minutes. For fastest help, continue on WhatsApp.",
+      "whatsapp": "Continue on WhatsApp"
+    }
+  },
+  "testimonials": {
+    "eyebrow": "Customer Stories",
+    "title": "What Our Customers Say"
+  },
+  "location": {
+    "eyebrow": "Where We Work",
+    "title": "Serving Muhayil and All of Asir Province",
+    "subtitle": "Based in Muhayil with a team across the region. We cover all major cities in Asir and surrounding areas.",
+    "areasTitle": "Service Areas"
+  },
+  "contact": {
+    "eyebrow": "Get in Touch",
+    "title": "Need Service Now?",
+    "subtitle": "We answer every call, every time. Call or message us — we'll be on the way.",
+    "callLabel": "Call Now",
+    "whatsappLabel": "WhatsApp Us",
+    "emailLabel": "Email Us",
+    "addressLabel": "Visit Us",
+    "hoursLabel": "Hours",
+    "hoursValue": "24 / 7 — Emergency & Regular Service"
+  },
+  "footer": {
+    "tagline": "Comfort You Deserve, Service You Can Trust.",
+    "quickLinks": "Quick Links",
+    "services": "Services",
+    "contact": "Contact",
+    "follow": "Follow Us",
+    "rights": "All rights reserved.",
+    "cr": "CR: 0000000000",
+    "vat": "VAT: 0000000000",
+    "todo": "Replace placeholder CR/VAT before launch."
+  },
+  "wa": {
+    "general": "Hello AB Cooling, I need service.",
+    "service": "Hello AB Cooling, I need help with: {{service}}",
+    "form": "Hello AB Cooling.\nName: {{name}}\nArea: {{area}}\nService: {{service}}\nDetails: {{description}}"
+  }
+}
