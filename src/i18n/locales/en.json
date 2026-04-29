@@ -144,7 +144,14 @@
   },
   "testimonials": {
     "eyebrow": "Customer Stories",
-    "title": "What Our Customers Say"
+    "title": "What Our Customers Say",
+    "items": [
+      { "name": "Mohammed Al-Otaibi", "city": "Muhayil", "service": "Emergency AC Repair", "stars": 5, "quote": "AC stopped working at 11pm with kids in the house. Called AB Cooling, they were here in under an hour and had it running before midnight. Honest, fast, fair price." },
+      { "name": "Sarah Al-Ghamdi", "city": "Abha", "service": "AC Installation", "stars": 5, "quote": "Got two new units installed. Clean work, no mess left behind, and the team explained the warranty clearly. Will use them again." },
+      { "name": "Khalid Al-Shehri", "city": "Khamis Mushait", "service": "Electrical Wiring", "stars": 5, "quote": "Rewired our shop after a small fire scare. Professional, code-compliant, finished a day early. Highly recommended." },
+      { "name": "Abdullah Al-Qahtani", "city": "Muhayil", "service": "Refrigerator Repair", "stars": 4, "quote": "Fridge stopped cooling. They diagnosed it correctly, didn't try to upsell, fixed it the same day. Fair pricing." },
+      { "name": "Noura Al-Asmari", "city": "Bisha", "service": "Gas Refill", "stars": 5, "quote": "Quick gas top-up and they checked for leaks for free. AC is back to ice-cold. Trustworthy team." }
+    ]
   },
   "location": {
     "eyebrow": "Where We Work",
