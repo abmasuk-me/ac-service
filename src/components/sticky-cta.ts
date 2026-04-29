@@ -36,7 +36,7 @@ export function initStickyCta(): void {
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) {
-    gsap.from(el, { opacity: 0, y: 20, duration: 0.5, delay: 0.6, ease: 'power2.out' });
+    gsap.from(el, { opacity: 0, duration: 0.5, delay: 0.6, ease: 'power2.out' });
   }
 
   const contact = document.getElementById('contact');
