@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #0F2A47;
+  --color-brand-blue: #1E5BA8;
+  --color-brand-sky: #4FA8E0;
+  --color-brand-sky-soft: #B8DEF5;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F4F8FC;
+  --color-ink: #0B1A2E;
+  --color-ink-muted: #4A5C75;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --radius-pill: 9999px;
+
+  --shadow-soft: 0 8px 30px -12px rgba(15, 42, 71, 0.18);
+  --shadow-glow: 0 0 40px -8px rgba(79, 168, 224, 0.45);
+}
+
+:root {
+  color-scheme: light;
+  --header-h: 72px;
+}
+
+html { scroll-behavior: smooth; }
+
+html[lang="ar"] body {
+  font-family: var(--font-arabic);
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-surface-muted);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.glass {
+  background: color-mix(in srgb, white 70%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid color-mix(in srgb, white 60%, transparent);
+}
+
+.glass-dark {
+  background: color-mix(in srgb, var(--color-brand-navy) 75%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid color-mix(in srgb, var(--color-brand-sky) 25%, transparent);
+}
