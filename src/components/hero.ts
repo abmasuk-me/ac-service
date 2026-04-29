@@ -17,7 +17,7 @@ export function renderHero(): string {
           </h1>
           <p class="mt-6 text-lg text-[color:var(--color-ink-muted)] max-w-2xl mx-auto lg:mx-0" data-i18n="hero.subheadline"></p>
 
-          <div class="mt-6 inline-flex items-center gap-2 glass rounded-full px-4 py-2 text-sm font-semibold text-[color:var(--color-brand-navy)]">
+          <div class="mt-6 inline-flex items-center gap-2 glass rounded-full px-4 py-2 text-sm font-semibold text-[color:var(--color-ink-strong)]">
             <span class="inline-block size-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span class="hero-rotator" id="hero-rotator">—</span>
           </div>

@@ -54,9 +54,9 @@
 }
 
 .btn-secondary {
-  background: white;
-  color: var(--color-brand-navy);
-  border: 1px solid color-mix(in srgb, var(--color-brand-navy) 12%, transparent);
+  background: var(--color-surface-elevated);
+  color: var(--color-ink-strong);
+  border: 1px solid var(--color-border-strong);
 }
 
 .btn-secondary:hover { transform: translateY(-2px); }
@@ -72,7 +72,7 @@
   letter-spacing: -0.02em;
   line-height: 1.05;
   font-size: clamp(2rem, 5vw + 0.5rem, 4.25rem);
-  color: var(--color-brand-navy);
+  color: var(--color-ink-strong);
 }
 
 html[lang="ar"] .heading-display {
@@ -85,7 +85,7 @@ html[lang="ar"] .heading-display {
   letter-spacing: -0.015em;
   line-height: 1.1;
   font-size: clamp(1.75rem, 3vw + 0.5rem, 2.75rem);
-  color: var(--color-brand-navy);
+  color: var(--color-ink-strong);
 }
 
 html[lang="ar"] .heading-section {
@@ -116,8 +116,15 @@ html[lang="ar"] .eyebrow {
   background:
     radial-gradient(1000px 600px at 20% 10%, color-mix(in srgb, var(--color-brand-sky-soft) 60%, transparent) 0%, transparent 60%),
     radial-gradient(800px 500px at 90% 80%, color-mix(in srgb, var(--color-brand-sky) 25%, transparent) 0%, transparent 60%),
-    linear-gradient(180deg, #F4F8FC 0%, #FFFFFF 100%);
+    linear-gradient(180deg, var(--hero-bg-from) 0%, var(--hero-bg-to) 100%);
   z-index: 0;
+}
+
+:root[data-theme="dark"] .hero-bg {
+  background:
+    radial-gradient(1000px 600px at 20% 10%, color-mix(in srgb, var(--color-brand-blue) 30%, transparent) 0%, transparent 60%),
+    radial-gradient(800px 500px at 90% 80%, color-mix(in srgb, var(--color-brand-sky) 18%, transparent) 0%, transparent 60%),
+    linear-gradient(180deg, var(--hero-bg-from) 0%, var(--hero-bg-to) 100%);
 }
 
 .hero-glow {
@@ -160,9 +167,9 @@ html[lang="ar"] .eyebrow {
   gap: 0.625rem;
   padding: 0.625rem 0.875rem;
   border-radius: 0.875rem;
-  background: color-mix(in srgb, white 80%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-brand-navy) 8%, transparent);
-  color: var(--color-brand-navy);
+  background: var(--color-surface-overlay);
+  border: 1px solid var(--color-border);
+  color: var(--color-ink-strong);
   text-decoration: none;
   transition: transform 180ms ease, box-shadow 180ms ease;
   min-height: 56px;
@@ -191,7 +198,7 @@ html[lang="ar"] .eyebrow {
   display: block;
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--color-brand-navy);
+  color: var(--color-ink-strong);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -233,10 +240,10 @@ html[lang="ar"] .eyebrow {
   position: relative;
   padding: 1.5rem 1.5rem 1.25rem;
   border-radius: var(--radius-card);
-  background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.7));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-elevated) 92%, transparent), color-mix(in srgb, var(--color-surface-elevated) 70%, transparent));
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid color-mix(in srgb, var(--color-brand-navy) 8%, transparent);
+  border: 1px solid var(--color-border);
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
@@ -282,7 +289,7 @@ html[lang="ar"] .eyebrow {
 .service-card__title {
   font-weight: 700;
   font-size: 1.125rem;
-  color: var(--color-brand-navy);
+  color: var(--color-ink-strong);
   line-height: 1.25;
 }
 
@@ -311,7 +318,7 @@ html[lang="ar"] .eyebrow {
 }
 .service-card__cta:hover {
   background: color-mix(in srgb, var(--color-brand-blue) 8%, transparent);
-  color: var(--color-brand-navy);
+  color: var(--color-ink-strong);
 }
 .service-card__arrow {
   transition: transform 200ms ease;
@@ -374,8 +381,8 @@ html[dir="rtl"] .service-card__cta:hover .service-card__arrow {
   border-radius: 999px;
   font-size: 0.7rem;
   font-weight: 700;
-  background: rgba(255,255,255,0.95);
-  color: var(--color-brand-navy);
+  background: color-mix(in srgb, var(--color-surface-elevated) 95%, transparent);
+  color: var(--color-ink-strong);
   letter-spacing: 0.02em;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -385,9 +392,9 @@ html[dir="rtl"] .service-card__cta:hover .service-card__arrow {
   padding: 0.625rem 0.875rem;
   font-size: 0.8rem;
   font-weight: 600;
-  background: white;
-  color: var(--color-brand-navy);
-  border-block-start: 1px solid color-mix(in srgb, var(--color-brand-navy) 8%, transparent);
+  background: var(--color-surface-elevated);
+  color: var(--color-ink-strong);
+  border-block-start: 1px solid var(--color-border);
 }
 
 /* ───── Why Us ───── */
@@ -404,8 +411,8 @@ html[dir="rtl"] .service-card__cta:hover .service-card__arrow {
   position: relative;
   padding: 1.5rem;
   border-radius: var(--radius-card);
-  background: white;
-  border: 1px solid color-mix(in srgb, var(--color-brand-navy) 8%, transparent);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
@@ -425,12 +432,12 @@ html[dir="rtl"] .service-card__cta:hover .service-card__arrow {
   height: 48px;
   border-radius: 12px;
   color: var(--color-brand-blue);
-  background: color-mix(in srgb, var(--color-brand-sky) 18%, white);
+  background: color-mix(in srgb, var(--color-brand-sky) 18%, var(--color-surface-elevated));
 }
 .reason-card__title {
   font-weight: 700;
   font-size: 1rem;
-  color: var(--color-brand-navy);
+  color: var(--color-ink-strong);
 }
 .reason-card__desc {
   font-size: 0.9rem;
@@ -443,9 +450,9 @@ html[dir="rtl"] .service-card__cta:hover .service-card__arrow {
   position: relative;
 }
 .form-card {
-  background: white;
+  background: var(--color-surface-elevated);
   border-radius: var(--radius-card);
-  border: 1px solid color-mix(in srgb, var(--color-brand-navy) 8%, transparent);
+  border: 1px solid var(--color-border);
   box-shadow: 0 30px 60px -30px rgba(15, 42, 71, 0.25);
   padding: clamp(1.5rem, 3vw, 2.5rem);
 }
@@ -468,13 +475,13 @@ html[dir="rtl"] .service-card__cta:hover .service-card__arrow {
 .field__label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--color-brand-navy);
+  color: var(--color-ink-strong);
 }
 .field__input {
   width: 100%;
   padding: 0.75rem 0.875rem;
   border-radius: 0.75rem;
-  border: 1px solid color-mix(in srgb, var(--color-brand-navy) 14%, transparent);
+  border: 1px solid var(--color-border-strong);
   background: var(--color-surface-muted);
   color: var(--color-ink);
   font-size: 1rem;
@@ -485,7 +492,7 @@ html[dir="rtl"] .service-card__cta:hover .service-card__arrow {
 .field__input:focus {
   outline: none;
   border-color: var(--color-brand-blue);
-  background: white;
+  background: var(--color-surface-elevated);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-brand-sky) 25%, transparent);
 }
 .field__input--err {
@@ -506,7 +513,7 @@ textarea.field__input { resize: vertical; min-height: 96px; }
 }
 
 .form-success {
-  background: white;
+  background: var(--color-surface-elevated);
   border-radius: var(--radius-card);
   border: 1px solid color-mix(in srgb, var(--color-brand-sky) 30%, transparent);
   box-shadow: 0 30px 60px -30px rgba(15, 42, 71, 0.25);
@@ -519,14 +526,14 @@ textarea.field__input { resize: vertical; min-height: 96px; }
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: color-mix(in srgb, #10B981 18%, white);
+  background: color-mix(in srgb, #10B981 18%, var(--color-surface-elevated));
   color: #10B981;
   margin-bottom: 1rem;
 }
 .form-success__title {
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--color-brand-navy);
+  color: var(--color-ink-strong);
 }
 .form-success__msg {
   margin-top: 0.5rem;
@@ -547,9 +554,9 @@ textarea.field__input { resize: vertical; min-height: 96px; }
 .testi-card {
   flex: 0 0 100%;
   padding: clamp(1.5rem, 4vw, 2.5rem);
-  background: white;
+  background: var(--color-surface-elevated);
   border-radius: var(--radius-card);
-  border: 1px solid color-mix(in srgb, var(--color-brand-navy) 8%, transparent);
+  border: 1px solid var(--color-border);
   box-shadow: var(--shadow-soft);
 }
 .testi-card__stars {
@@ -571,7 +578,7 @@ textarea.field__input { resize: vertical; min-height: 96px; }
   color: var(--color-ink-muted);
   font-size: 0.9rem;
 }
-.testi-card__who strong { color: var(--color-brand-navy); font-weight: 700; }
+.testi-card__who strong { color: var(--color-ink-strong); font-weight: 700; }
 
 .testi-controls {
   display: flex;
@@ -586,9 +593,9 @@ textarea.field__input { resize: vertical; min-height: 96px; }
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: white;
-  border: 1px solid color-mix(in srgb, var(--color-brand-navy) 12%, transparent);
-  color: var(--color-brand-navy);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-ink-strong);
   cursor: pointer;
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
@@ -606,7 +613,7 @@ html[dir="rtl"] .testi-btn svg { transform: scaleX(-1); }
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--color-brand-navy) 18%, transparent);
+  background: color-mix(in srgb, var(--color-ink-strong) 18%, transparent);
   border: 0;
   cursor: pointer;
   transition: background 180ms ease, transform 180ms ease;
@@ -621,7 +628,7 @@ html[dir="rtl"] .testi-btn svg { transform: scaleX(-1); }
   position: relative;
   border-radius: var(--radius-card);
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--color-brand-navy) 8%, transparent);
+  border: 1px solid var(--color-border);
   box-shadow: 0 30px 60px -30px rgba(15, 42, 71, 0.25);
   aspect-ratio: 4 / 3;
   background: var(--color-surface-muted);
@@ -637,9 +644,9 @@ html[dir="rtl"] .testi-btn svg { transform: scaleX(-1); }
   align-items: center;
   padding: 0.5rem 0.875rem;
   border-radius: var(--radius-pill);
-  background: white;
-  border: 1px solid color-mix(in srgb, var(--color-brand-navy) 12%, transparent);
-  color: var(--color-brand-navy);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-ink-strong);
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -764,8 +771,8 @@ html[lang="ar"] .contact-title { letter-spacing: 0; line-height: 1.2; }
   position: relative;
   padding: 1.25rem;
   border-radius: var(--radius-card);
-  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.75));
-  border: 1px solid color-mix(in srgb, var(--color-brand-navy) 8%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-elevated) 95%, transparent), color-mix(in srgb, var(--color-surface-elevated) 75%, transparent));
+  border: 1px solid var(--color-border);
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
@@ -789,7 +796,7 @@ html[lang="ar"] .contact-title { letter-spacing: 0; line-height: 1.2; }
   position: relative;
   font-weight: 800;
   font-size: clamp(1.75rem, 4vw, 2.5rem);
-  color: var(--color-brand-navy);
+  color: var(--color-ink-strong);
   letter-spacing: -0.02em;
   line-height: 1;
   display: inline-flex;
@@ -817,10 +824,10 @@ html[lang="ar"] .contact-title { letter-spacing: 0; line-height: 1.2; }
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, white 80%, transparent);
+  background: var(--color-surface-overlay);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border-bottom: 1px solid color-mix(in srgb, var(--color-brand-navy) 8%, transparent);
+  border-bottom: 1px solid var(--color-border);
 }
 .site-header__inner {
   display: flex;
@@ -837,7 +844,7 @@ html[lang="ar"] .contact-title { letter-spacing: 0; line-height: 1.2; }
   align-items: center;
   gap: 0.625rem;
   text-decoration: none;
-  color: var(--color-brand-navy);
+  color: var(--color-ink-strong);
   font-weight: 800;
 }
 .site-header__brand-text {
@@ -859,7 +866,7 @@ html[lang="ar"] .contact-title { letter-spacing: 0; line-height: 1.2; }
   border-radius: 999px;
   font-weight: 600;
   font-size: 0.92rem;
-  color: var(--color-brand-navy);
+  color: var(--color-ink-strong);
   text-decoration: none;
   transition: background 180ms ease, color 180ms ease;
 }
@@ -897,7 +904,7 @@ html[lang="ar"] .contact-title { letter-spacing: 0; line-height: 1.2; }
   height: 44px;
   border-radius: 12px;
   background: transparent;
-  border: 1px solid color-mix(in srgb, var(--color-brand-navy) 12%, transparent);
+  border: 1px solid var(--color-border-strong);
   cursor: pointer;
   gap: 4px;
 }
@@ -905,7 +912,7 @@ html[lang="ar"] .contact-title { letter-spacing: 0; line-height: 1.2; }
   display: block;
   width: 18px;
   height: 2px;
-  background: var(--color-brand-navy);
+  background: var(--color-ink-strong);
   border-radius: 2px;
 }
 @media (min-width: 1024px) {
@@ -916,8 +923,8 @@ html[lang="ar"] .contact-title { letter-spacing: 0; line-height: 1.2; }
   flex-direction: column;
   padding: 0.5rem 1rem 1rem;
   gap: 0.25rem;
-  border-top: 1px solid color-mix(in srgb, var(--color-brand-navy) 8%, transparent);
-  background: white;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-elevated);
 }
 .mobile-nav .nav-link {
   padding: 0.75rem 0.875rem;

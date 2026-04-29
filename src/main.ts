@@ -1,6 +1,7 @@
 import './styles/tailwind.css';
 import './styles/main.css';
 import { initI18n, applyTranslations, t } from './i18n';
+import { initTheme } from './utils/theme';
 import { runPreloader } from './components/preloader';
 import { renderHeader, initHeader } from './components/header';
 import { renderHero, initHero } from './components/hero';
@@ -18,6 +19,7 @@ import { injectJsonLd } from './seo/jsonld';
 import { initSmoothScroll } from './animations/smooth-scroll';
 
 async function bootstrap(): Promise<void> {
+  initTheme();
   await initI18n();
   injectJsonLd();
   void runPreloader();

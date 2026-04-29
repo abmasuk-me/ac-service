@@ -1,14 +1,25 @@
 @import "tailwindcss";
 
 @theme {
+  /* Brand — fixed across themes */
   --color-brand-navy: #0F2A47;
   --color-brand-blue: #1E5BA8;
   --color-brand-sky: #4FA8E0;
   --color-brand-sky-soft: #B8DEF5;
+
+  /* Semantic — light defaults */
   --color-surface: #FFFFFF;
   --color-surface-muted: #F4F8FC;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-overlay: rgba(255, 255, 255, 0.80);
   --color-ink: #0B1A2E;
+  --color-ink-strong: #0F2A47;
   --color-ink-muted: #4A5C75;
+  --color-border: rgba(15, 42, 71, 0.08);
+  --color-border-strong: rgba(15, 42, 71, 0.14);
+
+  --hero-bg-from: #F4F8FC;
+  --hero-bg-to: #FFFFFF;
 
   --font-sans: "Inter", system-ui, sans-serif;
   --font-arabic: "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
@@ -25,6 +36,25 @@
   --header-h: 72px;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-surface: #0F1F36;
+  --color-surface-muted: #08152A;
+  --color-surface-elevated: #16294A;
+  --color-surface-overlay: rgba(22, 41, 74, 0.78);
+  --color-ink: #E8F2FB;
+  --color-ink-strong: #F5FAFF;
+  --color-ink-muted: #93A8C2;
+  --color-border: rgba(184, 222, 245, 0.10);
+  --color-border-strong: rgba(184, 222, 245, 0.18);
+
+  --hero-bg-from: #0A1729;
+  --hero-bg-to: #08152A;
+
+  --shadow-soft: 0 12px 30px -12px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 40px -8px rgba(79, 168, 224, 0.55);
+}
+
 html { scroll-behavior: smooth; }
 
 html[lang="ar"] body {
@@ -37,6 +67,7 @@ body {
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 280ms ease, color 280ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -51,10 +82,10 @@ body {
 }
 
 .glass {
-  background: color-mix(in srgb, white 70%, transparent);
+  background: var(--color-surface-overlay);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid color-mix(in srgb, white 60%, transparent);
+  border: 1px solid var(--color-border-strong);
 }
 
 .glass-dark {
