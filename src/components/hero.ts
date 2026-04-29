@@ -1,11 +1,11 @@
 import { gsap } from 'gsap';
 import { applyTranslations, t, tArray } from '../i18n';
 import { PHONE_DISPLAY, PHONE_TEL, EMAIL, EMAIL_LINK, whatsappLink } from '../utils/contact';
-import { parallax, maskReveal } from '../animations/scroll';
 
 export function renderHero(): string {
   return `
-    <section id="home" class="relative overflow-hidden">
+    <section id="home" class="hero-section relative">
+     <div class="hero-pin">
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-glow hero-glow--a" aria-hidden="true"></div>
       <div class="hero-glow hero-glow--b" aria-hidden="true"></div>
@@ -66,6 +66,7 @@ export function renderHero(): string {
           </div>
         </div>
       </div>
+     </div>
     </section>
   `;
 }
@@ -74,11 +75,32 @@ export function initHero(): void {
   applyTranslations(document.getElementById('home') ?? document);
   startRotator();
   startLogoAnimation();
-  parallax('.hero-glow--a', { y: -40 });
-  parallax('.hero-glow--b', { y: -70 });
-  parallax('.hero-logo-wrap', { y: -18, scrub: 0.8 });
-  maskReveal('.heading-display');
+  setupHeroScrub();
 }
+
+function setupHeroScrub(): void {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+
+  gsap.timeline({
+    scrollTrigger: {
+      trigger: '.hero-section',
+      start: 'top top',
+      end: 'bottom top',
+      scrub: 0.6,
+    },
+  })
+    .to('.hero-bg', { opacity: 0.55, ease: 'none' }, 0)
+    .to('.hero-glow--a', { yPercent: -50, ease: 'none' }, 0)
+    .to('.hero-glow--b', { yPercent: -80, ease: 'none' }, 0)
+    .to('.hero-logo-wrap', { yPercent: -10, scale: 0.94, ease: 'none' }, 0)
+    .to('#home .heading-display, #home .eyebrow, #home p, #home .btn, #home .contact-chip', {
+      yPercent: -8,
+      opacity: 0.5,
+      ease: 'none',
+    }, 0.15);
+}
+
 
 let rotatorTimer: number | undefined;
 

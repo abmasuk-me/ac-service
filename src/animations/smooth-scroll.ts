@@ -1,4 +1,8 @@
 import Lenis from 'lenis';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 let lenis: Lenis | undefined;
 
@@ -13,11 +17,11 @@ export function initSmoothScroll(): void {
     touchMultiplier: 1.4,
   });
 
-  function raf(time: number): void {
-    lenis?.raf(time);
-    requestAnimationFrame(raf);
-  }
-  requestAnimationFrame(raf);
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((time) => {
+    lenis?.raf(time * 1000);
+  });
+  gsap.ticker.lagSmoothing(0);
 
   document.addEventListener('click', (e) => {
     const target = e.target as HTMLElement;

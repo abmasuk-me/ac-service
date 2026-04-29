@@ -1,4 +1,6 @@
 import VanillaTilt from 'vanilla-tilt';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { applyTranslations, t } from '../i18n';
 import { slideReveal, maskReveal } from '../animations/scroll';
 import { whatsappLink } from '../utils/contact';
@@ -65,10 +67,38 @@ export function initServices(): void {
   applyTranslations(root);
 
   maskReveal('#services .heading-section');
-  slideReveal('.js-service-card', { from: 'alternate', stagger: 0.08, distance: 56, root });
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wantsPin = window.innerWidth >= 1024 && !reduce;
+  const cards = Array.from(root.querySelectorAll<HTMLElement>('.js-service-card'));
+
+  if (wantsPin && cards.length > 0) {
+    gsap.set(cards, { opacity: 0, y: 60, scale: 0.92 });
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#services',
+        start: 'top top',
+        end: '+=120%',
+        pin: true,
+        pinSpacing: true,
+        scrub: 0.6,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+      },
+    });
+    cards.forEach((c, i) => {
+      tl.to(
+        c,
+        { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'power2.out' },
+        i * 0.18
+      );
+    });
+    ScrollTrigger.refresh();
+  } else {
+    slideReveal('.js-service-card', { from: 'alternate', stagger: 0.08, distance: 56, root });
+  }
 
   const isTouch = window.matchMedia('(hover: none)').matches;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!isTouch && !reduce) {
     root.querySelectorAll<HTMLElement>('.js-service-card').forEach((el) => {
       VanillaTilt.init(el, {

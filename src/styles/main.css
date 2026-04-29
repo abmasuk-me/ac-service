@@ -114,6 +114,26 @@ html[lang="ar"] .eyebrow {
 [hidden] { display: none !important; }
 
 /* ───── Hero ───── */
+.hero-section {
+  position: relative;
+  overflow: clip;
+}
+.hero-pin {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: clip;
+}
+@media (min-width: 1024px) {
+  .hero-section { min-height: 130vh; }
+  .hero-pin {
+    position: sticky;
+    inset-block-start: 0;
+    min-height: 100vh;
+  }
+}
+
 .hero-bg {
   position: absolute;
   inset: 0;
