@@ -1,8 +1,7 @@
 import VanillaTilt from 'vanilla-tilt';
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { applyTranslations, t } from '../i18n';
-import { slideReveal, lineReveal } from '../animations/scroll';
+import { lineReveal, reveal } from '../animations/scroll';
 import { whatsappLink } from '../utils/contact';
 
 type ServiceKey =
@@ -30,8 +29,9 @@ const SERVICES: { key: ServiceKey; icon: string }[] = [
 
 export function renderServices(): string {
   const cards = SERVICES.map(
-    (s) => `
-      <article class="service-card js-service-card" data-service-key="${s.key}">
+    (s, i) => `
+      <article class="service-card js-service-card" data-service-key="${s.key}" data-idx="${i}">
+        <span class="service-card__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
         <div class="service-card__glow" aria-hidden="true"></div>
         <div class="service-card__icon" aria-hidden="true">${s.icon}</div>
         <h3 class="service-card__title" data-i18n="services.items.${s.key}.name"></h3>
@@ -48,13 +48,21 @@ export function renderServices(): string {
     <section id="services" class="section relative">
       <div class="services-bg-tint" aria-hidden="true"></div>
       <div class="container-x relative">
-        <div class="text-center max-w-3xl mx-auto">
-          <span class="eyebrow" data-i18n="services.eyebrow"></span>
-          <h2 class="heading-section mt-3" data-i18n="services.title"></h2>
-          <p class="mt-4 text-[color:var(--color-ink-muted)] text-base md:text-lg" data-i18n="services.subtitle"></p>
-        </div>
-        <div class="mt-10 md:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-          ${cards}
+        <div class="services-split">
+          <aside class="services-side">
+            <span class="eyebrow" data-i18n="services.eyebrow"></span>
+            <h2 class="heading-section mt-3" data-i18n="services.title"></h2>
+            <p class="services-side__sub mt-4" data-i18n="services.subtitle"></p>
+            <div class="services-counter mt-8">
+              <span class="services-counter__current js-services-current">01</span>
+              <span class="services-counter__sep">/</span>
+              <span class="services-counter__total">${String(SERVICES.length).padStart(2, '0')}</span>
+            </div>
+            <span class="services-counter__active mt-3" data-i18n="services.items.acRepair.name" id="services-active-name"></span>
+          </aside>
+          <div class="services-scroll">
+            ${cards}
+          </div>
         </div>
       </div>
     </section>
@@ -69,44 +77,46 @@ export function initServices(): void {
   lineReveal('#services .heading-section', { stagger: 0.08 });
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const wantsPin = window.innerWidth >= 1024 && !reduce;
   const cards = Array.from(root.querySelectorAll<HTMLElement>('.js-service-card'));
 
-  if (wantsPin && cards.length > 0) {
-    gsap.set(cards, { opacity: 0, y: 60, scale: 0.92 });
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: '#services',
-        start: 'top top',
-        end: '+=120%',
-        pin: true,
-        pinSpacing: true,
-        scrub: 0.6,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
+  reveal('.js-service-card', { y: 32, stagger: 0, root });
+
+  const counterEl = root.querySelector<HTMLElement>('.js-services-current');
+  const activeNameEl = root.querySelector<HTMLElement>('#services-active-name');
+
+  if ('IntersectionObserver' in window && counterEl && activeNameEl) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const idx = Number((entry.target as HTMLElement).dataset.idx ?? '0');
+          counterEl.textContent = String(idx + 1).padStart(2, '0');
+          const key = (entry.target as HTMLElement).dataset.serviceKey;
+          if (key) {
+            activeNameEl.dataset.i18n = `services.items.${key}.name`;
+            activeNameEl.textContent = t(`services.items.${key}.name`);
+          }
+          gsap.fromTo(
+            counterEl,
+            { yPercent: 30, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.35, ease: 'power2.out', overwrite: true }
+          );
+        });
       },
-    });
-    cards.forEach((c, i) => {
-      tl.to(
-        c,
-        { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'power2.out' },
-        i * 0.18
-      );
-    });
-    ScrollTrigger.refresh();
-  } else {
-    slideReveal('.js-service-card', { from: 'alternate', stagger: 0.08, distance: 56, root });
+      { threshold: 0.55, rootMargin: '-30% 0px -30% 0px' }
+    );
+    cards.forEach((c) => io.observe(c));
   }
 
   const isTouch = window.matchMedia('(hover: none)').matches;
   if (!isTouch && !reduce) {
-    root.querySelectorAll<HTMLElement>('.js-service-card').forEach((el) => {
+    cards.forEach((el) => {
       VanillaTilt.init(el, {
-        max: 8,
+        max: 6,
         speed: 600,
         glare: true,
-        'max-glare': 0.18,
-        scale: 1.02,
+        'max-glare': 0.14,
+        scale: 1.01,
       });
     });
   }

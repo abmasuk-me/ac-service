@@ -307,6 +307,113 @@ html[lang="ar"] .hero-backdrop-word {
   pointer-events: none;
 }
 
+.services-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  margin-block-start: clamp(2rem, 5vw, 3.5rem);
+}
+@media (min-width: 1024px) {
+  .services-split {
+    grid-template-columns: minmax(260px, 380px) 1fr;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+}
+
+.services-side {
+  position: relative;
+}
+@media (min-width: 1024px) {
+  .services-side {
+    position: sticky;
+    inset-block-start: clamp(80px, 10vh, 120px);
+    padding-block: 2rem 4rem;
+  }
+}
+.services-side__sub {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  max-width: 36ch;
+}
+.services-counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum";
+  font-weight: 800;
+  font-size: clamp(2.5rem, 4vw + 0.5rem, 3.75rem);
+  line-height: 1;
+  color: var(--color-ink-strong);
+  letter-spacing: -0.02em;
+}
+.services-counter__current {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--color-brand-blue), var(--color-brand-sky));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  min-width: 2ch;
+}
+.services-counter__sep,
+.services-counter__total {
+  color: var(--color-ink-muted);
+  font-weight: 600;
+  font-size: 0.55em;
+}
+.services-counter__active {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand-blue);
+}
+html[lang="ar"] .services-counter__active { letter-spacing: 0; text-transform: none; }
+
+.services-scroll {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .services-scroll { grid-template-columns: 1fr 1fr; gap: 1rem; }
+}
+@media (min-width: 1024px) {
+  .services-scroll {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .services-scroll .service-card {
+    min-height: clamp(280px, 50vh, 420px);
+    padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2rem);
+  }
+  .services-scroll .service-card__title {
+    font-size: clamp(1.4rem, 2vw + 0.4rem, 2rem);
+  }
+  .services-scroll .service-card__desc {
+    font-size: 1rem;
+    line-height: 1.65;
+    max-width: 60ch;
+  }
+}
+
+.service-card__num {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1.25rem;
+  z-index: 2;
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum";
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-muted);
+  opacity: 0.55;
+}
+
 .service-card {
   --tilt-perspective: 1000;
   position: relative;
