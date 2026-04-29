@@ -1,3 +1,4 @@
+import { gsap } from 'gsap';
 import { applyTranslations } from '../i18n';
 import { slideReveal, lineReveal } from '../animations/scroll';
 
@@ -12,12 +13,13 @@ const REASONS = [
 
 export function renderWhyUs(): string {
   const cards = REASONS.map(
-    (r) => `
-      <div class="reason-card js-reason-card">
+    (r, i) => `
+      <article class="reason-card js-reason-card" data-stack-i="${i}">
+        <span class="reason-card__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
         <div class="reason-card__icon" aria-hidden="true">${r.icon}</div>
         <h3 class="reason-card__title" data-i18n="whyUs.items.${r.key}.title"></h3>
         <p class="reason-card__desc" data-i18n="whyUs.items.${r.key}.description"></p>
-      </div>
+      </article>
     `
   ).join('');
 
@@ -29,7 +31,10 @@ export function renderWhyUs(): string {
           <span class="eyebrow" data-i18n="whyUs.eyebrow"></span>
           <h2 class="heading-section mt-3" data-i18n="whyUs.title"></h2>
         </div>
-        <div class="mt-10 md:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+        <div class="reason-stack mt-10 md:mt-14">
+          ${cards}
+        </div>
+        <div class="reason-grid mt-10 md:mt-14">
           ${cards}
         </div>
       </div>
@@ -42,7 +47,65 @@ export function initWhyUs(): void {
   if (!root) return;
   applyTranslations(root);
   lineReveal('#why-us .heading-section', { stagger: 0.08 });
-  slideReveal('.js-reason-card', { from: 'alternate', stagger: 0.08, distance: 60, root });
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wantsStack = window.innerWidth >= 1024 && !reduce;
+  const stackEl = root.querySelector<HTMLElement>('.reason-stack');
+  const gridEl = root.querySelector<HTMLElement>('.reason-grid');
+
+  if (wantsStack && stackEl && gridEl) {
+    gridEl.remove();
+    const cards = Array.from(stackEl.querySelectorAll<HTMLElement>('.js-reason-card'));
+    setupStack(cards);
+  } else {
+    stackEl?.remove();
+    slideReveal('.reason-grid .js-reason-card', { from: 'alternate', stagger: 0.08, distance: 60, root });
+  }
+}
+
+function setupStack(cards: HTMLElement[]): void {
+  const isRtl = document.documentElement.dir === 'rtl';
+  const rtlSign = isRtl ? -1 : 1;
+  const xStep = 14 * rtlSign;
+  const yStep = 14;
+
+  cards.forEach((c, i) => {
+    gsap.set(c, {
+      x: i * xStep,
+      y: 100 + i * yStep,
+      opacity: 0,
+      scale: 0.94,
+      rotation: i % 2 === 0 ? -1.2 : 1.2,
+      zIndex: i + 1,
+    });
+  });
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: '#why-us',
+      start: 'top top',
+      end: `+=${cards.length * 55}%`,
+      pin: true,
+      scrub: 0.5,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+    },
+  });
+
+  cards.forEach((c, i) => {
+    tl.to(
+      c,
+      {
+        y: i * yStep,
+        opacity: 1,
+        scale: 1,
+        rotation: 0,
+        duration: 0.8,
+        ease: 'power2.out',
+      },
+      i * 0.5
+    );
+  });
 }
 
 function iconCheck(): string {
