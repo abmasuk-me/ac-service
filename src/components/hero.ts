@@ -9,6 +9,9 @@ export function renderHero(): string {
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-glow hero-glow--a" aria-hidden="true"></div>
       <div class="hero-glow hero-glow--b" aria-hidden="true"></div>
+      <div class="hero-backdrop-word" aria-hidden="true">
+        <span data-i18n="hero.backdrop"></span>
+      </div>
 
       <div class="container-x section grid lg:grid-cols-12 gap-10 lg:gap-12 items-center relative">
         <div class="lg:col-span-7 text-center lg:text-start">
@@ -94,6 +97,7 @@ function setupHeroScrub(): void {
     .to('.hero-glow--a', { yPercent: -50, ease: 'none' }, 0)
     .to('.hero-glow--b', { yPercent: -80, ease: 'none' }, 0)
     .to('.hero-logo-wrap', { yPercent: -10, scale: 0.94, ease: 'none' }, 0)
+    .to('.hero-backdrop-word', { yPercent: -60, scale: 1.18, opacity: 0, ease: 'none' }, 0)
     .to('#home .heading-display, #home .eyebrow, #home p, #home .btn, #home .contact-chip', {
       yPercent: -8,
       opacity: 0.5,

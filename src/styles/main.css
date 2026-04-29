@@ -250,6 +250,31 @@ html[lang="ar"] .eyebrow {
   letter-spacing: -0.01em;
 }
 
+.hero-backdrop-word {
+  position: absolute;
+  inset-block-end: -8%;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  font-size: clamp(8rem, 28vw, 22rem);
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--color-brand-navy) 14%, transparent);
+  pointer-events: none;
+  z-index: 0;
+  white-space: nowrap;
+  user-select: none;
+  opacity: 0.85;
+}
+:root[data-theme="dark"] .hero-backdrop-word {
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--color-brand-sky) 22%, transparent);
+}
+html[lang="ar"] .hero-backdrop-word {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
 .hero-logo-wrap {
   position: relative;
   width: clamp(220px, 38vw, 380px);
