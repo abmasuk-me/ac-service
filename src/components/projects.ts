@@ -19,7 +19,6 @@ export function renderProjects(): string {
       <figure class="project-card js-project-card">
         <div class="project-card__media">
           <img class="project-card__img" src="${p.img}" alt="${alt}" width="800" height="600" loading="lazy" decoding="async" />
-          <span class="project-card__badge" data-i18n="services.items.${p.service}.name"></span>
         </div>
         <figcaption class="project-card__caption">
           <span data-i18n="services.items.${p.service}.name"></span>
