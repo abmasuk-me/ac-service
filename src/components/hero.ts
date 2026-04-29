@@ -58,7 +58,7 @@ export function renderHero(): string {
           </div>
         </div>
 
-        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div class="hidden lg:flex lg:col-span-5 justify-center lg:justify-end">
           <div class="hero-logo-wrap">
             <div class="hero-logo-halo" aria-hidden="true"></div>
             <img id="hero-logo" src="/images/logo.png" alt="${t('brand.name')}" width="320" height="320" class="hero-logo" />
