@@ -155,7 +155,7 @@ html[lang="ar"] .eyebrow {
 }
 
 .contact-chip {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.625rem;
   padding: 0.625rem 0.875rem;
@@ -166,6 +166,13 @@ html[lang="ar"] .eyebrow {
   text-decoration: none;
   transition: transform 180ms ease, box-shadow 180ms ease;
   min-height: 56px;
+  min-width: 0;
+  overflow: hidden;
+}
+.contact-chip > div {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
 }
 .contact-chip:hover {
   transform: translateY(-2px);
@@ -185,6 +192,15 @@ html[lang="ar"] .eyebrow {
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--color-brand-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.contact-chip__value.text-xs,
+.contact-chip a[href^="mailto"] .contact-chip__value {
+  font-size: 0.78rem;
+  letter-spacing: -0.01em;
 }
 
 .hero-logo-wrap {
