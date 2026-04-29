@@ -1,15 +1,23 @@
-# CLAUDE.md — AC Service (HVAC + Electrical) Landing Page
+# CLAUDE.md — AB Cooling and Appliance Services
 
 Project instructions for Claude Code working in this repo. Read this first.
 
 ## Project Snapshot
 
-Production-grade, conversion-focused landing page for an HVAC + Electrical services company in **Saudi Arabia**. UI-only (no backend). Target: top-tier commercial service company quality — emergency-first, trust-heavy, mobile-first.
+Production-grade, conversion-focused landing page for **AB Cooling and Appliance Services** — HVAC + Electrical company based in **Muhayil, Asir Province, Saudi Arabia**. UI-only (no backend). Target: top-tier commercial service company quality — emergency-first, trust-heavy, mobile-first.
 
-- **Audience:** Homeowners, tenants, small businesses in KSA
+- **Slogan:** Comfort You Deserve, Service You Can Trust.
+- **Audience:** Homeowners, tenants, small businesses in Muhayil + Asir Province
 - **Languages:** English + Arabic (full RTL)
 - **Surface:** Single-page landing site, deeply animated
 - **Hosting target:** Static (Vercel / Netlify / Cloudflare Pages)
+
+## Contact (locked, use everywhere)
+
+- Phone / WhatsApp: `+966 55 964 3637` (`tel:+966559643637`, `https://wa.me/966559643637`)
+- Email: `abu.bakkar.ac.service@gmail.com`
+- Address: Muhayil, Asir Province, Saudi Arabia
+- Hours: 24/7 — emergency and regular
 
 ## Tech Stack (locked)
 
@@ -18,15 +26,16 @@ Production-grade, conversion-focused landing page for an HVAC + Electrical servi
 | Build | **Vite** | Fast HMR, clean static output |
 | Language | **Vanilla TypeScript** (ES modules) | "No heavy framework" requirement, but typed |
 | Styling | **Tailwind CSS v4** + CSS logical properties | RTL via `dir` toggle, no duplicate CSS |
-| Animation | **GSAP + ScrollTrigger** | Scroll reveals, parallax, hero |
-| 3D | **Three.js** | Preloader + hero logo |
+| Animation | **GSAP + ScrollTrigger** | Scroll reveals, parallax, hero, counter |
+| Preloader / motion graphics | **Lottie** (`lottie-web` or `@lottiefiles/lottie-player`) | ~30KB vs Three.js ~150KB — chosen for perf |
 | Smooth scroll | **Lenis** | |
-| Tilt | **VanillaTilt** | Service card hover |
+| Tilt | **VanillaTilt** | Service card hover (disabled on touch) |
 | i18n | **i18next** + JSON locales | AR/EN swap, localStorage persist |
 | Icons | **Lucide** | Tree-shaken SVG |
 | Fonts | Inter (EN), IBM Plex Sans Arabic / Tajawal (AR) | |
 
 **Do not introduce React/Vue/Svelte/Next.js.** This is intentional — keep the bundle lean and the output close to the metal.
+**Three.js is explicitly excluded.** Hero logo uses provided AB SVG + GSAP. Preloader uses Lottie.
 
 ## Project Structure
 
@@ -34,8 +43,8 @@ Production-grade, conversion-focused landing page for an HVAC + Electrical servi
 ac-service/
 ├── index.html
 ├── public/
-│   ├── images/         # service photos, before/after
-│   ├── models/         # .glb / .gltf for Three.js
+│   ├── images/         # service photos, before/after, AB logo
+│   ├── lottie/         # preloader.json + any other Lottie assets
 │   └── fonts/
 ├── src/
 │   ├── main.ts         # entry
@@ -43,8 +52,7 @@ ac-service/
 │   │   ├── main.css
 │   │   └── tailwind.css
 │   ├── components/     # one file per section (hero.ts, services.ts, ...)
-│   ├── three/          # 3D scenes (preloader, hero-logo)
-│   ├── animations/     # GSAP timelines
+│   ├── animations/     # GSAP timelines, Lottie player wiring
 │   ├── i18n/
 │   │   ├── index.ts
 │   │   └── locales/{en,ar}.json
@@ -59,8 +67,13 @@ ac-service/
 
 ## Design System
 
-- **Vibe:** Premium industrial, glassmorphism, subtle neon/gradient highlights, soft shadows
-- **Palette:** Deep navy / charcoal base, electric cyan or amber accent, white/glass surfaces. Pick once, apply via CSS custom properties.
+- **Vibe:** Cool, premium, trustworthy — leans into the cooling / comfort metaphor. Glassmorphism, subtle gradients, soft shadows.
+- **Palette (from AB logo):**
+  - `--brand-navy: #0F2A47` (primary text, dark surfaces)
+  - `--brand-blue: #1E5BA8` (primary accent, CTAs)
+  - `--brand-sky: #4FA8E0` (secondary accent, highlights, glow)
+  - `--surface: #FFFFFF`
+  - Verify exact hex by sampling the provided logo PNG; expose via CSS custom properties on `:root`.
 - **Typography scale:** Fluid (`clamp()`), 1.25 ratio, 6 steps
 - **Spacing:** 4px base
 - **Radius:** 12–24px on cards, full-pill on CTAs
@@ -90,21 +103,23 @@ ac-service/
 ## Performance Budget
 
 - **LCP < 2.0s** on 4G mobile
-- **JS bundle < 200KB gzipped** (Three.js is the budget hog — code-split it)
-- **Lighthouse Performance ≥ 90**, Accessibility ≥ 95
-- Lazy-load Three.js scenes (dynamic `import()`) — preloader scene loads immediately, hero logo defers until preloader fades
+- **JS bundle < 150KB gzipped** initial (no Three.js → easier budget)
+- **Lighthouse Performance ≥ 90**, Accessibility ≥ 95, SEO ≥ 95
+- Lottie player + JSON loaded async — initial paint shows static branded splash, animation hydrates after
 - Images: AVIF with WebP fallback, `loading="lazy"`, explicit width/height
 - No layout shift (CLS = 0)
+- Mobile-first — most users are on phones in an emergency, on cellular data
 
 ## Coding Conventions
 
 - TypeScript `strict: true`. No `any` without a comment explaining why.
 - One section per file in `src/components/`. Each exports an `init()` function called from `main.ts`.
 - GSAP timelines live in `src/animations/`, imported into the section that needs them.
-- Three.js scenes: separate files, dispose geometries/materials on cleanup.
+- Lottie player wired in `src/animations/preloader.ts`; Lottie JSON lives in `public/lottie/`.
 - CSS: prefer Tailwind utilities; drop to custom CSS only for keyframes and complex gradients.
 - **Comments:** only when WHY is non-obvious. No "// this section does X" noise.
 - **Marketing copy is real, not lorem ipsum.** Write persuasive Saudi-context content. Mirror in Arabic — translate meaning, not words.
+- **Placeholder values** (e.g. CR/VAT random number) must carry `data-todo="<key>"` so they're easy to find and replace later.
 
 ## Accessibility
 
@@ -138,11 +153,13 @@ A section is done when:
 ## When Stuck
 
 - Library docs: use Context7 MCP (`mcp__claude_ai_Context7__query-docs`) over web search
-- 3D references: search Three.js examples / Sketchfab for compressor/fan models
-- Arabic copy: never machine-translate marketing — ask the user
+- Lottie animations: search LottieFiles for "AC", "fan", "cooling", "snowflake", "compressor" — pick one with editable colors so it can be tinted to brand navy/blue
+- Arabic copy: never machine-translate marketing — draft, then flag for user review
+- Stock photos: only use as last resort — user has real project photos
 
 ## Glossary
 
 - **HVAC** = Heating, Ventilation, Air Conditioning (in this market: mostly AC)
 - **KSA** = Kingdom of Saudi Arabia
 - **RTL** = Right-to-left layout direction
+- **Asir** = Asir Province, southwest Saudi Arabia (mountainous, includes Abha, Khamis Mushait, Muhayil)
