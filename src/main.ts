@@ -6,6 +6,7 @@ import { runPreloader } from './components/preloader';
 import { renderHero, initHero } from './components/hero';
 import { renderAbout, initAbout } from './components/about';
 import { renderServices, initServices } from './components/services';
+import { renderProjects, initProjects } from './components/projects';
 
 async function bootstrap(): Promise<void> {
   await initI18n();
@@ -28,6 +29,7 @@ async function bootstrap(): Promise<void> {
       ${renderHero()}
       ${renderAbout()}
       ${renderServices()}
+      ${renderProjects()}
     </main>
   `;
 
@@ -37,6 +39,7 @@ async function bootstrap(): Promise<void> {
   initHero();
   initAbout();
   initServices();
+  initProjects();
 }
 
 bootstrap();
