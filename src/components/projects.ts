@@ -1,31 +1,32 @@
-import { applyTranslations } from '../i18n';
+import { applyTranslations, t } from '../i18n';
 import { reveal } from '../animations/scroll';
 
 const PROJECTS = [
-  { key: 'p1', service: 'acInstallation', tone: 'a' },
-  { key: 'p2', service: 'acRepair', tone: 'b' },
-  { key: 'p3', service: 'wiring', tone: 'c' },
-  { key: 'p4', service: 'gasRefill', tone: 'a' },
-  { key: 'p5', service: 'fan', tone: 'b' },
-  { key: 'p6', service: 'emergency', tone: 'c' },
-  { key: 'p7', service: 'light', tone: 'a' },
-  { key: 'p8', service: 'tv', tone: 'b' },
+  { service: 'acInstallation', img: '/images/projects/p1-ac-installation.jpg' },
+  { service: 'acRepair',       img: '/images/projects/p2-ac-repair.jpg' },
+  { service: 'wiring',         img: '/images/projects/p3-wiring.jpg' },
+  { service: 'gasRefill',      img: '/images/projects/p4-gas-refill.jpg' },
+  { service: 'fan',            img: '/images/projects/p5-fan-repair.jpg' },
+  { service: 'emergency',      img: '/images/projects/p6-emergency.jpg' },
+  { service: 'light',          img: '/images/projects/p7-light-installation.jpg' },
+  { service: 'tv',             img: '/images/projects/p8-tv-repair.jpg' },
 ] as const;
 
 export function renderProjects(): string {
-  const cards = PROJECTS.map(
-    (p) => `
-      <figure class="project-card js-project-card project-tone-${p.tone}" data-todo="real-photo">
-        <div class="project-card__media" aria-hidden="true">
-          <div class="project-card__pattern"></div>
+  const cards = PROJECTS.map((p) => {
+    const alt = t(`services.items.${p.service}.name`);
+    return `
+      <figure class="project-card js-project-card">
+        <div class="project-card__media">
+          <img class="project-card__img" src="${p.img}" alt="${alt}" width="800" height="600" loading="lazy" decoding="async" />
           <span class="project-card__badge" data-i18n="services.items.${p.service}.name"></span>
         </div>
         <figcaption class="project-card__caption">
           <span data-i18n="services.items.${p.service}.name"></span>
         </figcaption>
       </figure>
-    `
-  ).join('');
+    `;
+  }).join('');
 
   return `
     <section id="projects" class="section relative">
