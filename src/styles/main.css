@@ -1281,10 +1281,14 @@ html[dir="rtl"] .about-cta a:hover .about-cta__arrow { transform: scaleX(-1) tra
   flex-direction: column;
   gap: 0.625rem;
   transform: translateY(-50%);
+  opacity: 0;
   transition: opacity 280ms ease, transform 280ms ease;
 }
+.sticky-cta--ready {
+  opacity: 1;
+}
 .sticky-cta--hidden {
-  opacity: 0;
+  opacity: 0 !important;
   transform: translateY(-50%) translateX(20px);
   pointer-events: none;
 }

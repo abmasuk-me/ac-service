@@ -1,4 +1,3 @@
-import { gsap } from 'gsap';
 import { t } from '../i18n';
 import { PHONE_TEL, whatsappLink } from '../utils/contact';
 
@@ -34,10 +33,7 @@ export function initStickyCta(): void {
     wa.href = whatsappLink(t('wa.general'));
   });
 
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce) {
-    gsap.from(el, { opacity: 0, duration: 0.5, delay: 0.6, ease: 'power2.out' });
-  }
+  el.classList.add('sticky-cta--ready');
 
   const contact = document.getElementById('contact');
   if (contact && 'IntersectionObserver' in window) {
