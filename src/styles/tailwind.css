@@ -55,7 +55,7 @@
   --shadow-glow: 0 0 40px -8px rgba(79, 168, 224, 0.55);
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 
 html[lang="ar"] body {
   font-family: var(--font-arabic);
@@ -68,7 +68,11 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 280ms ease, color 280ms ease;
+  overflow-x: clip;
+  width: 100%;
 }
+
+img, svg, video { max-width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   *,
