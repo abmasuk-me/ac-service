@@ -1317,6 +1317,42 @@ html[dir="rtl"] .about-cta a:hover .about-cta__arrow { transform: scaleX(-1) tra
   100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-brand-sky) 0%, transparent); }
 }
 
+/* ───── Final CTA ───── */
+.final-cta-section {
+  padding-block: clamp(4.5rem, 10vw, 9rem);
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  overflow: clip;
+}
+.final-cta-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(900px 500px at 0% 100%, color-mix(in srgb, var(--color-brand-sky) 18%, transparent), transparent 60%),
+    radial-gradient(700px 400px at 100% 0%, color-mix(in srgb, var(--color-brand-blue) 14%, transparent), transparent 60%);
+  z-index: 0;
+  pointer-events: none;
+}
+.final-cta-title {
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  font-size: clamp(2.75rem, 9vw, 7.5rem);
+  color: var(--color-ink-strong);
+  text-wrap: balance;
+}
+html[lang="ar"] .final-cta-title { letter-spacing: 0; line-height: 1.15; }
+.final-cta-subtitle {
+  font-size: clamp(1.05rem, 1.6vw + 0.4rem, 1.4rem);
+  color: var(--color-ink-muted);
+  max-width: 56ch;
+  line-height: 1.55;
+}
+.final-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 /* ───── Site Footer ───── */
 .site-footer {
   background: var(--color-brand-navy);

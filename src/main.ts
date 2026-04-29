@@ -13,6 +13,7 @@ import { renderForm, initForm } from './components/form';
 import { renderTestimonials, initTestimonials } from './components/testimonials';
 import { renderLocation, initLocation } from './components/location';
 import { renderContact, initContact } from './components/contact';
+import { renderFinalCta, initFinalCta } from './components/final-cta';
 import { renderFooter, initFooter } from './components/footer';
 import { renderStickyCta, initStickyCta } from './components/sticky-cta';
 import { injectJsonLd } from './seo/jsonld';
@@ -39,6 +40,7 @@ async function bootstrap(): Promise<void> {
       ${renderForm()}
       ${renderLocation()}
       ${renderContact()}
+      ${renderFinalCta()}
     </main>
     ${renderFooter()}
     ${renderStickyCta()}
@@ -56,6 +58,7 @@ async function bootstrap(): Promise<void> {
   initForm();
   initLocation();
   initContact();
+  initFinalCta();
   initFooter();
   initStickyCta();
   initSmoothScroll();

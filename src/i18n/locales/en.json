@@ -193,6 +193,13 @@
     "hoursLabel": "Hours",
     "hoursValue": "24 / 7 — Emergency & Regular Service"
   },
+  "finalCta": {
+    "eyebrow": "Need Service Now?",
+    "title": "Ready When You Are.",
+    "subtitle": "One call, full crew. AC, electrical, refrigeration — across Muhayil and all of Asir, day or night.",
+    "ctaCall": "Call Now",
+    "ctaWa": "WhatsApp Us"
+  },
   "footer": {
     "tagline": "Comfort You Deserve, Service You Can Trust.",
     "quickLinks": "Quick Links",
