@@ -8,10 +8,13 @@ export default defineConfig({
     cssCodeSplit: true,
     rollupOptions: {
       output: {
-        manualChunks: {
-          gsap: ['gsap'],
-          lottie: ['lottie-web'],
-          i18n: ['i18next'],
+        manualChunks(id) {
+          if (id.includes('node_modules/gsap')) return 'gsap';
+          if (id.includes('node_modules/lottie-web')) return 'lottie';
+          if (id.includes('node_modules/i18next')) return 'i18n';
+          if (id.includes('node_modules/lenis')) return 'vendor';
+          if (id.includes('node_modules/vanilla-tilt')) return 'vendor';
+          return undefined;
         },
       },
     },

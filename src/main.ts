@@ -4,6 +4,7 @@ import { initI18n, applyTranslations, t } from './i18n';
 import { createLangToggle } from './components/lang-toggle';
 import { runPreloader } from './components/preloader';
 import { renderHero, initHero } from './components/hero';
+import { renderAbout, initAbout } from './components/about';
 
 async function bootstrap(): Promise<void> {
   await initI18n();
@@ -24,6 +25,7 @@ async function bootstrap(): Promise<void> {
     </header>
     <main class="min-h-dvh">
       ${renderHero()}
+      ${renderAbout()}
     </main>
   `;
 
@@ -31,6 +33,7 @@ async function bootstrap(): Promise<void> {
   applyTranslations();
   document.title = t('meta.title');
   initHero();
+  initAbout();
 }
 
 bootstrap();
