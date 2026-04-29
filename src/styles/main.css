@@ -357,6 +357,54 @@ html[dir="rtl"] .service-card__cta:hover .service-card__arrow {
   border-block-start: 1px solid color-mix(in srgb, var(--color-brand-navy) 8%, transparent);
 }
 
+/* ───── Why Us ───── */
+.why-us-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(900px 500px at 100% 50%, color-mix(in srgb, var(--color-brand-sky-soft) 50%, transparent), transparent 60%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.reason-card {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: var(--radius-card);
+  background: white;
+  border: 1px solid color-mix(in srgb, var(--color-brand-navy) 8%, transparent);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+  min-height: 180px;
+}
+.reason-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--color-brand-sky) 35%, transparent);
+  box-shadow: 0 20px 40px -16px rgba(15, 42, 71, 0.18);
+}
+.reason-card__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  color: var(--color-brand-blue);
+  background: color-mix(in srgb, var(--color-brand-sky) 18%, white);
+}
+.reason-card__title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-brand-navy);
+}
+.reason-card__desc {
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+  line-height: 1.5;
+}
+
 /* ───── About / Stats ───── */
 .stat-card {
   position: relative;
