@@ -11,6 +11,7 @@ import { renderWhyUs, initWhyUs } from './components/why-us';
 import { renderForm, initForm } from './components/form';
 import { renderTestimonials, initTestimonials } from './components/testimonials';
 import { renderLocation, initLocation } from './components/location';
+import { renderContact, initContact } from './components/contact';
 
 async function bootstrap(): Promise<void> {
   await initI18n();
@@ -38,6 +39,7 @@ async function bootstrap(): Promise<void> {
       ${renderTestimonials()}
       ${renderForm()}
       ${renderLocation()}
+      ${renderContact()}
     </main>
   `;
 
@@ -52,6 +54,7 @@ async function bootstrap(): Promise<void> {
   initTestimonials();
   initForm();
   initLocation();
+  initContact();
 }
 
 bootstrap();

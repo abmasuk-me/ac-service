@@ -617,6 +617,115 @@ html[dir="rtl"] .testi-btn svg { transform: scaleX(-1); }
   box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--color-brand-blue) 60%, transparent);
 }
 
+/* ───── Contact ───── */
+.contact-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(900px 500px at 50% 0%, color-mix(in srgb, var(--color-brand-sky) 20%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--color-brand-navy), #08172A);
+  z-index: 0;
+}
+.contact-eyebrow { color: var(--color-brand-sky); }
+.contact-title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-size: clamp(2rem, 4vw + 0.5rem, 3.25rem);
+  color: white;
+}
+html[lang="ar"] .contact-title { letter-spacing: 0; line-height: 1.2; }
+.contact-subtitle { color: color-mix(in srgb, var(--color-brand-sky-soft) 80%, transparent); font-size: 1.05rem; }
+
+.contact-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, white 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-brand-sky) 25%, transparent);
+  color: white;
+  text-decoration: none;
+  transition: transform 200ms ease, background 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  min-height: 96px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.contact-tile:hover {
+  transform: translateY(-3px);
+  background: color-mix(in srgb, white 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-brand-sky) 60%, transparent);
+  box-shadow: 0 20px 40px -16px color-mix(in srgb, var(--color-brand-sky) 35%, transparent);
+}
+.contact-tile--static {
+  cursor: default;
+}
+.contact-tile--static:hover { transform: none; }
+.contact-tile--call {
+  background: linear-gradient(135deg, var(--color-brand-blue), var(--color-brand-sky));
+  border-color: transparent;
+  box-shadow: 0 30px 60px -25px color-mix(in srgb, var(--color-brand-sky) 80%, transparent);
+}
+.contact-tile--call:hover {
+  box-shadow: 0 40px 80px -25px color-mix(in srgb, var(--color-brand-sky) 80%, transparent);
+}
+.contact-tile--wa {
+  background: linear-gradient(135deg, #25D366, #1ebe5d);
+  border-color: transparent;
+  box-shadow: 0 20px 40px -16px rgba(37, 211, 102, 0.4);
+}
+.contact-tile__icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: color-mix(in srgb, white 15%, transparent);
+  color: white;
+}
+.contact-tile__label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: color-mix(in srgb, white 75%, transparent);
+}
+.contact-tile__value {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-top: 0.125rem;
+  color: white;
+}
+.contact-tile__hours {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--color-brand-sky-soft) 80%, transparent);
+  font-weight: 500;
+}
+.contact-tile__pulse {
+  position: absolute;
+  inset-inline-end: 1rem;
+  inset-block-start: 1rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 0 rgba(255,255,255,0.7);
+  animation: contact-pulse 2s infinite;
+}
+@keyframes contact-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
+  70%  { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+}
+
 /* ───── About / Stats ───── */
 .stat-card {
   position: relative;
