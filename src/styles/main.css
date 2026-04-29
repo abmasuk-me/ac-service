@@ -406,6 +406,51 @@ html[dir="rtl"] .service-card__cta:hover .service-card__arrow {
 }
 
 /* ───── Projects ───── */
+.projects-rail {
+  position: relative;
+  overflow: clip;
+  width: 100%;
+}
+.projects-track {
+  display: flex;
+  gap: 1.25rem;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  width: max-content;
+  will-change: transform;
+}
+.projects-track .project-card {
+  flex: 0 0 clamp(320px, 36vw, 520px);
+  height: clamp(360px, 56vh, 540px);
+  aspect-ratio: auto;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+@media (min-width: 768px) { .projects-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; } }
+@media (min-width: 1024px) { .projects-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.project-card__num {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 3;
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum";
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: white;
+  background: color-mix(in srgb, black 30%, transparent);
+  border: 1px solid color-mix(in srgb, white 30%, transparent);
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
 .project-card {
   position: relative;
   margin: 0;
