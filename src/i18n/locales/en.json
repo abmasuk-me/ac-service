@@ -41,9 +41,31 @@
   "about": {
     "eyebrow": "About AB Cooling",
     "title": "Five Years Cooling Asir, One Honest Promise.",
-    "p1": "AB Cooling and Appliance Services has been keeping families and businesses across Muhayil and Asir Province comfortable for the last five years. We started with one promise — show up fast, fix it right, charge fairly — and we've kept it through every season since.",
-    "p2": "Our 30+ certified technicians specialize in everything from emergency AC repair on the hottest summer night to careful new electrical installations and refrigerator service. No job is too small, and no call goes unanswered.",
-    "p3": "Whether you're a homeowner who just lost cooling, a tenant whose lights have stopped working, or a small business that can't afford downtime — we treat your call like our own.",
+    "lead": "AB Cooling and Appliance Services keeps families and businesses across Muhayil and Asir Province comfortable — fast, honest, and professional, every season since 2020.",
+    "values": {
+      "fast": {
+        "title": "Fast Response, Day or Night",
+        "description": "Same-day AC repair across Muhayil, Abha, and Khamis Mushait. Emergency calls answered around the clock — no queues, no excuses."
+      },
+      "team": {
+        "title": "30+ Certified Technicians",
+        "description": "A real local team specialized in HVAC, refrigeration, wiring, and appliance repair — under one trusted roof in Asir."
+      },
+      "pricing": {
+        "title": "Honest, Fixed Pricing",
+        "description": "Transparent quotes before any work begins. No upsells, no surprise charges on the invoice — ever."
+      },
+      "care": {
+        "title": "We Treat Every Call Like Our Own",
+        "description": "Whether you're a homeowner who lost cooling, a tenant whose lights stopped, or a business that can't afford downtime — we show up."
+      }
+    },
+    "ctaWork": "See Our Work",
+    "ctaContact": "Talk to Us",
+    "mission": {
+      "quote": "Show up fast, fix it right, charge fair. That's the promise we made on day one — and the promise we'll keep.",
+      "cite": "AB Cooling team — Muhayil, Asir"
+    },
     "stats": {
       "years": { "value": "5+", "label": "Years of Service" },
       "technicians": { "value": "30+", "label": "Certified Technicians" },
