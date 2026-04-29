@@ -113,6 +113,17 @@ html[lang="ar"] .eyebrow {
 
 [hidden] { display: none !important; }
 
+.line-reveal__wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  line-height: inherit;
+}
+.line-reveal__inner {
+  display: inline-block;
+  will-change: transform;
+}
+
 /* ───── Hero ───── */
 .hero-section {
   position: relative;

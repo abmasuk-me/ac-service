@@ -2,7 +2,7 @@ import VanillaTilt from 'vanilla-tilt';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { applyTranslations, t } from '../i18n';
-import { slideReveal, maskReveal } from '../animations/scroll';
+import { slideReveal, lineReveal } from '../animations/scroll';
 import { whatsappLink } from '../utils/contact';
 
 type ServiceKey =
@@ -66,7 +66,7 @@ export function initServices(): void {
   if (!root) return;
   applyTranslations(root);
 
-  maskReveal('#services .heading-section');
+  lineReveal('#services .heading-section', { stagger: 0.08 });
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wantsPin = window.innerWidth >= 1024 && !reduce;

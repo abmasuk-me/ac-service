@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import i18next from 'i18next';
 import { applyTranslations, currentLang } from '../i18n';
-import { reveal, maskReveal, scaleReveal } from '../animations/scroll';
+import { reveal, lineReveal, scaleReveal } from '../animations/scroll';
 
 type Testimonial = { name: string; city: string; service: string; stars: number; quote: string };
 
@@ -42,7 +42,7 @@ export function initTestimonials(): void {
   const root = document.getElementById('testimonials');
   if (!root) return;
   applyTranslations(root);
-  maskReveal('#testimonials .heading-section');
+  lineReveal('#testimonials .heading-section', { stagger: 0.08 });
   reveal('.js-testi-head > .eyebrow', { y: 16, root });
   scaleReveal('.js-testi-slider', { from: 0.94, stagger: 0, root });
 

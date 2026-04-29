@@ -119,6 +119,56 @@ export function scaleReveal(
   });
 }
 
+export function lineReveal(
+  selector: string,
+  opts: { stagger?: number; duration?: number; root?: ParentNode } = {}
+): void {
+  ensureRegistered();
+  const targets = (opts.root ?? document).querySelectorAll<HTMLElement>(selector);
+  if (targets.length === 0) return;
+
+  targets.forEach((el) => {
+    if (el.dataset.lineRevealReady === '1') return;
+    const original = el.textContent ?? '';
+    const words = original.trim().split(/\s+/);
+    el.innerHTML = words
+      .map(
+        (w) =>
+          `<span class="line-reveal__wrap"><span class="line-reveal__inner">${escapeHtml(w)}</span></span>`
+      )
+      .join(' ');
+    el.dataset.lineRevealReady = '1';
+
+    const inners = el.querySelectorAll<HTMLElement>('.line-reveal__inner');
+
+    if (isReduced()) {
+      gsap.set(inners, { yPercent: 0, opacity: 1 });
+      return;
+    }
+
+    gsap.fromTo(
+      inners,
+      { yPercent: 110, opacity: 0 },
+      {
+        yPercent: 0,
+        opacity: 1,
+        duration: opts.duration ?? 0.85,
+        ease: 'power3.out',
+        stagger: opts.stagger ?? 0.06,
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+        },
+      }
+    );
+  });
+}
+
+function escapeHtml(s: string): string {
+  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
+}
+
 export function maskReveal(selector: string, opts: { duration?: number; root?: ParentNode } = {}): void {
   ensureRegistered();
   const targets = (opts.root ?? document).querySelectorAll<HTMLElement>(selector);
