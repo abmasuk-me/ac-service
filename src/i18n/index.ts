@@ -50,7 +50,12 @@ export async function setLang(lang: Lang): Promise<void> {
 }
 
 export function t(key: string, vars?: Record<string, string>): string {
-  return i18next.t(key, vars ?? {});
+  return i18next.t(key, vars ?? {}) as string;
+}
+
+export function tArray(key: string): string[] {
+  const v = i18next.t(key, { returnObjects: true });
+  return Array.isArray(v) ? (v as string[]) : [];
 }
 
 export function currentLang(): Lang {

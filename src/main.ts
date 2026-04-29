@@ -3,6 +3,7 @@ import './styles/main.css';
 import { initI18n, applyTranslations, t } from './i18n';
 import { createLangToggle } from './components/lang-toggle';
 import { runPreloader } from './components/preloader';
+import { renderHero, initHero } from './components/hero';
 
 async function bootstrap(): Promise<void> {
   await initI18n();
@@ -22,19 +23,14 @@ async function bootstrap(): Promise<void> {
       </div>
     </header>
     <main class="min-h-dvh">
-      <section class="section" id="home">
-        <div class="container-x text-center">
-          <span class="eyebrow" data-i18n="hero.eyebrow"></span>
-          <h1 class="heading-display mt-4" data-i18n="brand.slogan"></h1>
-          <p class="mt-6 text-lg text-[color:var(--color-ink-muted)] max-w-2xl mx-auto" data-i18n="hero.subheadline"></p>
-        </div>
-      </section>
+      ${renderHero()}
     </main>
   `;
 
   document.getElementById('lang-slot')?.appendChild(createLangToggle());
   applyTranslations();
   document.title = t('meta.title');
+  initHero();
 }
 
 bootstrap();
