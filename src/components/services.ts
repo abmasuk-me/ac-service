@@ -1,6 +1,6 @@
 import VanillaTilt from 'vanilla-tilt';
 import { applyTranslations, t } from '../i18n';
-import { reveal } from '../animations/scroll';
+import { slideReveal, maskReveal } from '../animations/scroll';
 import { whatsappLink } from '../utils/contact';
 
 type ServiceKey =
@@ -64,7 +64,8 @@ export function initServices(): void {
   if (!root) return;
   applyTranslations(root);
 
-  reveal('.js-service-card', { y: 24, stagger: 0.06, root });
+  maskReveal('#services .heading-section');
+  slideReveal('.js-service-card', { from: 'alternate', stagger: 0.08, distance: 56, root });
 
   const isTouch = window.matchMedia('(hover: none)').matches;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -1,5 +1,5 @@
 import { applyTranslations } from '../i18n';
-import { reveal, countUp } from '../animations/scroll';
+import { reveal, countUp, maskReveal, slideReveal, scaleReveal } from '../animations/scroll';
 
 type Stat = { key: string; n: number; suffix: string; literal?: boolean; icon: string };
 const STATS: Stat[] = [
@@ -87,7 +87,11 @@ export function initAbout(): void {
   if (!root) return;
   applyTranslations(root);
 
-  reveal('.js-about-copy, .js-value-card, .js-stat-card, .js-about-mission, .js-about-cta', { y: 20, stagger: 0.06 });
+  maskReveal('#about .heading-section');
+  reveal('.js-about-copy .eyebrow, .js-about-copy .about-lead, .js-about-cta', { y: 20, stagger: 0.06 });
+  slideReveal('.js-value-card', { from: 'alternate', stagger: 0.1, distance: 70 });
+  scaleReveal('.js-stat-card', { from: 0.88, stagger: 0.08 });
+  reveal('.js-about-mission', { y: 32 });
 
   root.querySelectorAll<HTMLElement>('.js-stat-num').forEach((el) => {
     const target = Number(el.dataset.target ?? '0');

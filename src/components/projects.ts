@@ -1,5 +1,5 @@
 import { applyTranslations, t } from '../i18n';
-import { reveal } from '../animations/scroll';
+import { scaleReveal, maskReveal } from '../animations/scroll';
 
 const PROJECTS = [
   { service: 'acInstallation', img: '/images/projects/p1-ac-installation.jpg' },
@@ -47,5 +47,6 @@ export function initProjects(): void {
   const root = document.getElementById('projects');
   if (!root) return;
   applyTranslations(root);
-  reveal('.js-project-card', { y: 24, stagger: 0.05, root });
+  maskReveal('#projects .heading-section');
+  scaleReveal('.js-project-card', { from: 0.9, stagger: 0.06, root });
 }

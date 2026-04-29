@@ -1,5 +1,5 @@
 import { applyTranslations } from '../i18n';
-import { reveal } from '../animations/scroll';
+import { slideReveal, maskReveal } from '../animations/scroll';
 
 const REASONS = [
   { key: 'response', icon: iconCheck() },
@@ -41,7 +41,8 @@ export function initWhyUs(): void {
   const root = document.getElementById('why-us');
   if (!root) return;
   applyTranslations(root);
-  reveal('.js-reason-card', { y: 20, stagger: 0.06, root });
+  maskReveal('#why-us .heading-section');
+  slideReveal('.js-reason-card', { from: 'alternate', stagger: 0.08, distance: 60, root });
 }
 
 function iconCheck(): string {

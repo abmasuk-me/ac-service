@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { applyTranslations, t, tArray } from '../i18n';
 import { PHONE_DISPLAY, PHONE_TEL, EMAIL, EMAIL_LINK, whatsappLink } from '../utils/contact';
+import { parallax, maskReveal } from '../animations/scroll';
 
 export function renderHero(): string {
   return `
@@ -73,6 +74,10 @@ export function initHero(): void {
   applyTranslations(document.getElementById('home') ?? document);
   startRotator();
   startLogoAnimation();
+  parallax('.hero-glow--a', { y: -40 });
+  parallax('.hero-glow--b', { y: -70 });
+  parallax('.hero-logo-wrap', { y: -18, scrub: 0.8 });
+  maskReveal('.heading-display');
 }
 
 let rotatorTimer: number | undefined;
