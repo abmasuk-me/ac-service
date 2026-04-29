@@ -14,9 +14,11 @@ import { renderLocation, initLocation } from './components/location';
 import { renderContact, initContact } from './components/contact';
 import { renderFooter, initFooter } from './components/footer';
 import { renderStickyCta, initStickyCta } from './components/sticky-cta';
+import { injectJsonLd } from './seo/jsonld';
 
 async function bootstrap(): Promise<void> {
   await initI18n();
+  injectJsonLd();
   void runPreloader();
 
   const app = document.getElementById('app');
