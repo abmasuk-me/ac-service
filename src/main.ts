@@ -15,6 +15,7 @@ import { renderContact, initContact } from './components/contact';
 import { renderFooter, initFooter } from './components/footer';
 import { renderStickyCta, initStickyCta } from './components/sticky-cta';
 import { injectJsonLd } from './seo/jsonld';
+import { initSmoothScroll } from './animations/smooth-scroll';
 
 async function bootstrap(): Promise<void> {
   await initI18n();
@@ -55,6 +56,7 @@ async function bootstrap(): Promise<void> {
   initContact();
   initFooter();
   initStickyCta();
+  initSmoothScroll();
 }
 
 bootstrap();
